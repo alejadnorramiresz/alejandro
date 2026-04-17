@@ -1,0 +1,106 @@
+const STORAGE_KEYS = {
+  auth: "nuevo-amanecer-auth",
+  cart: "nuevo-amanecer-cart",
+  favorites: "nuevo-amanecer-favorites",
+  address: "nuevo-amanecer-address",
+  orders: "nuevo-amanecer-orders",
+  cards: "nuevo-amanecer-cards",
+};
+
+const PAYMENT_METHODS = ["Tarjeta", "Bizum"];
+
+const REAL_IMAGE_MAP = {
+  "Hojas y lechugas": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=80",
+  "Hierbas aromáticas": "https://images.unsplash.com/photo-1461354464878-ad92f492a5a0?auto=format&fit=crop&w=900&q=80",
+  "Crucíferas": "https://images.unsplash.com/photo-1518843875459-f738682238a6?auto=format&fit=crop&w=900&q=80",
+  "Raíces y bulbos": "https://images.unsplash.com/photo-1597362925123-77861d3fbac7?auto=format&fit=crop&w=900&q=80",
+  "Frutos y vainas": "https://images.unsplash.com/photo-1561136594-7f68413baa99?auto=format&fit=crop&w=900&q=80",
+  "Frutas y especiales": "https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&w=900&q=80",
+  "Selección agroecológica": "https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=900&q=80",
+};
+
+const PRODUCT_DATA = [
+  { name: "Acedera", price: 0.3, presentation: "Atado" },
+  { name: "Acelga Verde y Morada", price: 0.3, presentation: "Atado" },
+  { name: "Agchochas", price: 1.0, presentation: "Funda" },
+  { name: "Ají", price: 0.5, presentation: "Funda" },
+  { name: "Albahaca", price: 0.3, presentation: "Atado" },
+  { name: "Apio", price: 0.25, presentation: "Atado" },
+  { name: "Arveja", price: 1.0, presentation: "Funda" },
+  { name: "Babaco", price: 1.0, presentation: "Unidad" },
+  { name: "Brócoli", price: 0.5, presentation: "Unidad" },
+Comentario local
+Comentario en las líneas R1 a R31
+
+
+Cancelar
+Comentario
+  { name: "Camote", price: 0.5, presentation: "Funda" },
+  { name: "Cebolla larga", price: 0.5, presentation: "Atado" },
+  { name: "Cebolla Paiteña", price: 0.6, presentation: "Atado" },
+  { name: "Cebolla Perla", price: 0.6, presentation: "Atado" },
+  { name: "Cebolla Puerro", price: 0.6, presentation: "Atado" },
+  { name: "Cebollin", price: 0.5, presentation: "Atado" },
+  { name: "Cedrón", price: 0.3, presentation: "Atado" },
+  { name: "Chirimoya", price: 0.5, presentation: "Unidad" },
+  { name: "Choclo Dulce", price: 1.0, presentation: "Funda" },
+  { name: "Cilantro", price: 0.3, presentation: "Atado" },
+  { name: "Col de Bruselas", price: 1.0, presentation: "Funda" },
+  { name: "Col morada", price: 0.5, presentation: "Unidad" },
+  { name: "Coliflor", price: 0.5, presentation: "Unidad" },
+  { name: "Coliflor verde", price: 0.5, presentation: "Unidad" },
+  { name: "Espinaca", price: 0.5, presentation: "Funda" },
+  { name: "Fréjol", price: 1.0, presentation: "Funda" },
+  { name: "Habas", price: 1.0, presentation: "Funda" },
+  { name: "Hierba Luisa", price: 0.25, presentation: "Atado" },
+  { name: "Hierba Magui", price: 0.25, presentation: "Atado" },
+  { name: "Horchata", price: 0.5, presentation: "Atado" },
+  { name: "Huevos de campo", price: 0.3, presentation: "Unidad" },
+  { name: "Huevos de codorniz", price: 1.0, presentation: "Tarrina" },
+  { name: "Jicama", price: 0.5, presentation: "Funda" },
+  { name: "Kale", price: 0.6, presentation: "Atado" },
+  { name: "Lechuga de hoja (crespa)", price: 0.5, presentation: "Unidad" },
+  { name: "Lechuga Mantequilla", price: 0.5, presentation: "Unidad" },
+  { name: "Lechuga morada", price: 0.5, presentation: "Unidad" },
+  { name: "Lechuga romana", price: 0.5, presentation: "Unidad" },
+  { name: "Limón", price: 1.0, presentation: "Funda" },
+  { name: "Maiz", price: 1.0, presentation: "Atado" },
+  { name: "Mandarina", price: 1.0, presentation: "Funda" },
+  { name: "Menta", price: 0.25, presentation: "Funda" },
+  { name: "Nabo Chino", price: 0.5, presentation: "Atado" },
+  { name: "Naranja", price: 1.0, presentation: "Funda" },
+  { name: "Naranjilla", price: 1.0, presentation: "Unidad" },
+  { name: "Papanabo", price: 0.6, presentation: "Atado" },
+  { name: "Pepa de Sambo", price: 1.0, presentation: "Funda" },
+  { name: "Pepinillo", price: 0.5, presentation: "Atado" },
+  { name: "Perejil", price: 0.3, presentation: "Funda" },
+  { name: "Pimienta Dulce (hoja)", price: 1.0, presentation: "Funda" },
+  { name: "Pimiento", price: 0.5, presentation: "Funda" },
+  { name: "Pok Choi", price: 0.5, presentation: "Atado" },
+  { name: "Remolacha", price: 0.6, presentation: "Atado" },
+  { name: "Rábano", price: 0.6, presentation: "Atado" },
+  { name: "Rúcula", price: 0.5, presentation: "Atado" },
+  { name: "Taxo", price: 1.0, presentation: "Funda" },
+  { name: "Tomate Cherry", price: 1.0, presentation: "Funda" },
+  { name: "Tomate de Árbol", price: 1.0, presentation: "Tarrina" },
+  { name: "Tomate riñón", price: 1.0, presentation: "Funda" },
+  { name: "Toronjil", price: 0.25, presentation: "Funda" },
+  { name: "Vainita", price: 0.5, presentation: "Atado" },
+  { name: "Zanahoria", price: 0.5, presentation: "Atado" },
+  { name: "Zapallo", price: 1.0, presentation: "Unidad" },
+  { name: "Zapallo maduro", price: 2.5, presentation: "Unidad" },
+  { name: "Zucchini verde", price: 0.6, presentation: "Unidad" },
+].map((product, index) => {
+  const category = inferCategory(product.name);
+  return {
+    id: `${slugify(product.name)}-${index + 1}`,
+    ...product,
+    category,
+    image: REAL_IMAGE_MAP[category] || REAL_IMAGE_MAP["Selección agroecológica"],
+    placeholder: buildPlaceholder(product.name),
+  };
+});
+
+const ROUTES = [
+  { id: "fast", icon: "⚡", title: "Más rápida", km: 12.4, eta: "26 min", stops: 6, note: "Prioriza avenidas principales y secuencia directa." },
+  { id: "cheap", icon: "💰", title: "Más económica", km: 14.1, eta: "34 min", stops: 6, note: "Consolida pedidos para bajar costo por entrega." },
